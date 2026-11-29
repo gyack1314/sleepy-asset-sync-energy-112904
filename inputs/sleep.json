@@ -1,0 +1,100 @@
+{
+  "energy": 9,
+  "reserve": 4,
+  "costPerPiece": 2,
+  "windows": [
+    [
+      2,
+      4
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      14,
+      16
+    ]
+  ],
+  "plan": {
+    "version": 2,
+    "pieces": [
+      "period",
+      "mode"
+    ],
+    "deadline": 11,
+    "station": "S",
+    "activeBefore": 1
+  },
+  "events": [
+    [
+      "wake",
+      2
+    ],
+    [
+      "prepare",
+      "period",
+      2
+    ],
+    [
+      "handoff",
+      "S",
+      "T",
+      4
+    ],
+    [
+      "reconnect",
+      "T",
+      8
+    ],
+    [
+      "prepare",
+      "mode",
+      8
+    ],
+    [
+      "sample",
+      9
+    ],
+    [
+      "active",
+      2,
+      10
+    ],
+    [
+      "prepare",
+      "period",
+      14
+    ]
+  ],
+  "controls": {
+    "noAck": [
+      [
+        "wake",
+        2
+      ],
+      [
+        "prepare",
+        "period",
+        2
+      ],
+      [
+        "reconnect",
+        "T",
+        14
+      ]
+    ],
+    "lateFragment": [
+      [
+        "prepare",
+        "mode",
+        14
+      ],
+      [
+        "active",
+        2,
+        15
+      ]
+    ]
+  }
+}
