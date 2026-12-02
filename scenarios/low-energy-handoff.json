@@ -1,0 +1,43 @@
+{
+  "name": "low-energy-incremental-handoff",
+  "device": {
+    "id": "TAG-LOW-02",
+    "model": "synthetic-low-battery-tag"
+  },
+  "energy": 7,
+  "reserve": 3,
+  "costPerPiece": 2,
+  "windows": [
+    [0, 2],
+    [10, 12]
+  ],
+  "plan": {
+    "version": 7,
+    "pieces": [
+      "period",
+      "mode"
+    ],
+    "deadline": 12,
+    "station": "S",
+    "activeBefore": 6
+  },
+  "events": [
+    ["wake", 0],
+    ["prepare", "period", 0],
+    ["handoff", "S", "T", 2],
+    ["reconnect", "T", 10],
+    ["prepare", "mode", 10],
+    ["sample", 11],
+    ["active", 7, 11],
+    ["report", "T", 11]
+  ],
+  "controls": {
+    "resendWhole": [
+      ["wake", 0],
+      ["prepare", "period", 0],
+      ["handoff", "S", "T", 2],
+      ["reconnect", "T", 10],
+      ["package", 7, 10]
+    ]
+  }
+}

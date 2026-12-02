@@ -1,0 +1,53 @@
+{
+  "name": "synthetic-handoff-backfill",
+  "device": {
+    "id": "TAG-NEW-01",
+    "model": "synthetic-3-field-tag"
+  },
+  "energy": 6,
+  "reserve": 3,
+  "costPerPiece": 1,
+  "costPerSample": 0,
+  "windows": [
+    [1, 3],
+    [5, 7],
+    [12, 15]
+  ],
+  "nextSample": 6,
+  "plan": {
+    "version": 3,
+    "pieces": [
+      "period",
+      "mode",
+      "threshold"
+    ],
+    "deadline": 12,
+    "station": "A",
+    "activeBefore": 2,
+    "values": {
+      "period": 3600,
+      "mode": "adaptive",
+      "threshold": 42
+    }
+  },
+  "events": [
+    ["wake", 1],
+    ["prepare", "period", 1],
+    ["handoff", "A", "B", 3],
+    ["reconnect", "B", 5],
+    ["prepare", "mode", 5],
+    ["sample", 6],
+    ["prepare", "threshold", 6],
+    ["active", 3, 6],
+    ["sample", 13],
+    ["report", "B", 14]
+  ],
+  "controls": {
+    "expiredQueue": [
+      ["wake", 12],
+      ["queue", "A", 3, "package", 12],
+      ["dispatch", "A", 14],
+      ["active", 3, 14]
+    ]
+  }
+}

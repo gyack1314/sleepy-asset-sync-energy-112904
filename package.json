@@ -3,10 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": "22.x"
+  "main": "./index.mjs",
+  "bin": {
+    "sleep-sync": "./sync-tool.mjs",
+    "sync-tool": "./sync-tool.mjs"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node sync-tool.mjs demo",
+    "inspect": "node inspect-inputs.mjs",
+    "drill": "node sync-tool.mjs demo",
+    "drill-json": "node sync-tool.mjs drill inputs/sleep.json --control all",
+    "query-invalid": "node sync-tool.mjs query inputs/sleep.json --control lateFragment --at 15 --kind invalid",
+    "query-battery": "node sync-tool.mjs query inputs/sleep.json --kind energy",
+    "query-submittable": "node sync-tool.mjs query inputs/sleep.json --at 4 --kind submittable"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
